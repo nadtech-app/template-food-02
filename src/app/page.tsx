@@ -1,9 +1,3 @@
-export default function Home() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-muted-foreground">
-        Clone target not yet built. Run <code className="font-mono text-foreground">/clone-website</code> to start.
-      </p>
-    </main>
-  );
-}
+import { renderToReact } from '@/lib/content';
+import page from '@/data/pages/home.json';
+export default function Home() { return <main>{renderToReact(page.tree)}</main>; }
