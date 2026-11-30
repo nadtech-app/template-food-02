@@ -1,0 +1,12 @@
+
+:root{
+                --ajax-login-main-color:#AB0000;
+                --ajax-login-black-color:#000;
+                --ajax-login-white-color:#FFF;
+                --ajax-login-success-color:#08b908;
+                --ajax-login-warning-color:#FFA500;
+                --ajax-login-error-color:#c72528;
+                --ajax-login-body-text-color:#333333;
+                --ajax-login-border-color:#b5b5b5;
+                }
+/*# sourceURL=ajax-login-styles-inline-css */

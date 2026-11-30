@@ -1,0 +1,253 @@
+jQuery(document).ready(function(){
+    frmCheckbox();
+    frmShowPass();
+    showOrderDetails();
+    jQuery(document).delegate("form.NK-form", "submit", function(event){
+        event.preventDefault();
+
+        if(jQuery(this).hasClass("is-submitting")){
+            return;
+        }
+        var thisFrm = jQuery(this),
+            action = thisFrm.attr("data-action"),
+            data = getFrmData(action);
+
+        var params = {};
+        var searchParams = new URLSearchParams(window.location.search);
+
+        searchParams.forEach(function(value, key) {
+            params[key] = value;
+        });
+
+        if(action != 'update_profile') {
+            jQuery.ajax({
+                url: `${login_ajax.ajax_url}?action=NK_${action}`,
+                data: data,
+                method: "POST",
+                beforeSend: function () {
+                    thisFrm.find(".invalid").removeClass("invalid");
+                    thisFrm.removeClass("is-failed").removeClass("is-success");
+                    thisFrm.addClass("is-submitting");
+                }
+            }).done(function (res) {
+                thisFrm.removeClass("is-submitting");
+                if (res.error) {
+                    var err_list = res.error_list;
+                    jQuery.each(err_list, function (key, value) {
+                        if (value['name'] === 'all') {
+                            thisFrm.addClass("is-failed");
+                            thisFrm.find(".form-respond-output").html(value['error']);
+                        } else {
+                            thisFrm.find(".NK-form-group." + action + "-" + value['name']).addClass("invalid");
+                            thisFrm.find(".NK-form-group." + action + "-" + value['name'] + " span.content-error").html(value['error']);
+                        }
+                    })
+                } else {
+                    thisFrm.addClass("is-success");
+                    thisFrm.find(".form-respond-output").html(res.success_mess);
+
+
+                    setTimeout(() => {
+                        if (action === 'login') {
+                            if(params['login_redirect'] != undefined && params['login_redirect'] != ''){
+                                location.href = params['login_redirect'];
+                            }
+                            location.reload();
+                        }
+                        if (res.redirect_url) {
+                            location.href = res.redirect_url;
+                        }
+                    }, 1000)
+
+                    if (action === 'add_address') {
+                        jQuery(".my-addresses").html(res.html)
+                    }
+                    else{
+                        thisFrm.find("input").val('');
+                    }
+                }
+            }).fail(function (error) {
+                thisFrm.removeClass("is-submitting");
+            })
+        }
+        else {
+            jQuery.ajax({
+                url: `${login_ajax.ajax_url}?action=NK_${action}`,
+                data: data,
+                dataType: 'json',
+                processData: false, // important
+                contentType: false, // important
+                method: "POST",
+                beforeSend: function () {
+                    thisFrm.find(".invalid").removeClass("invalid");
+                    thisFrm.find(".form-respond-warning").remove();
+                    thisFrm.removeClass("is-failed").removeClass("is-success");
+                    thisFrm.addClass("is-submitting");
+                }
+            }).done(function (res) {
+                thisFrm.removeClass("is-submitting");
+                if (res.error) {
+                    var err_list = res.error_list;
+                    jQuery.each(err_list, function (key, value) {
+                        if (value['name'] === 'all') {
+                            thisFrm.addClass("is-failed");
+                            thisFrm.find(".form-respond-output").html(value['error']);
+                        } else {
+                            thisFrm.find(".NK-form-group." + action + "-" + value['name']).addClass("invalid");
+                            thisFrm.find(".NK-form-group." + action + "-" + value['name'] + " span.content-error").html(value['error']);
+                        }
+                    })
+                }
+                else {
+                    thisFrm.addClass("is-success");
+                    thisFrm.find(".form-respond-output").html(res.success_mess);
+
+                    setTimeout(() => {
+                        if (action === 'login') {
+                            location.reload();
+                        }
+                        if (res.redirect_url) {
+                            location.href = res.redirect_url;
+                        }
+                    }, 1000);
+                }
+                if(res.warning){
+                    jQuery(`<div class='form-respond-warning'>${res.warning}</div>`).insertAfter(thisFrm.find(".form-respond-output"));
+                }
+            }).fail(function (error) {
+                thisFrm.removeClass("is-submitting");
+            })
+        }
+    })
+})
+
+function getFrmData(action){
+    switch (action){
+        case 'login':
+            var data = {
+                'username': jQuery("input#login-username").val(),
+                'password': jQuery("input#login-password").val(),
+                'remember': jQuery("input#login-remember").val(),
+                'nonce': jQuery("input#NK-login-nonce").val(),
+            };
+            break;
+        case 'signup':
+            var data = {
+                'username': jQuery("input#signup-username").val(),
+                'email': jQuery("input#signup-email").val(),
+                'phone': jQuery("input#signup-phone").val(),
+                'password': jQuery("input#signup-password").val(),
+                'gender': jQuery("input#signup-gender").val(),
+                'birthday': jQuery("input#signup-birthday").val(),
+                'nonce': jQuery("input#NK-login-nonce").val(),
+            };
+            break;
+        case 'update_profile':
+            var data = new FormData();
+            if(jQuery("input#user_avatar").length){
+                var avatar = jQuery("input#user_avatar").prop('files')[0];
+                data.append('avatar', avatar);
+            }
+
+            data.append('username', jQuery("input#update_profile-username").val());
+            data.append('phone', jQuery("input#update_profile-phone").val());
+            data.append('gender', jQuery("input#update_profile-gender").val());
+            data.append('birthday', jQuery("input#update_profile-birthday").val());
+            data.append('user_id', jQuery("input#update_profile-user-id").val());
+            break;
+        case 'restore_request':
+            var data = {
+                'email': jQuery("input#restore-email").val(),
+            };
+            break;
+        case 'restore_submit':
+            var data = {
+                'password': jQuery("input#restore_submit-password").val(),
+                'password-confirm': jQuery("input#restore_submit-password-confirm").val(),
+                'userid': jQuery("input#restore_submit-userid").val(),
+                'code': jQuery("input#restore_submit-code").val(),
+            };
+            break;
+        case 'change_pass':
+            var data = {
+                'current_password': jQuery("input#change_pass-password").val(),
+                'new_password': jQuery("input#change_pass-new-password").val(),
+                'password_confirm': jQuery("input#change_pass-password-confirm").val(),
+                'user_id': jQuery("input#change_pass-user-id").val(),
+            };
+            break;
+        case 'add_address':
+            var data = {
+                'address_name': jQuery("input#address_name").val(),
+                'address_phone': jQuery("input#address_phone").val(),
+                'address_province': jQuery("select#address_province").val(),
+                'address_ward': jQuery("select#address_ward").val(),
+                'address_address': jQuery("input#address_address").val(),
+                'address_id': jQuery("input#address_id").val(),
+                'address_action': jQuery("input#address_action").val(),
+            };
+            break;
+    }
+
+    return data;
+}
+
+function frmCheckbox(){
+    jQuery("input#login-remember-fake").change(function(){
+        if(jQuery(this).is(":checked")){
+            jQuery("#login-remember").val(1)
+        }
+        else{
+            jQuery("#login-remember").val(0)
+        }
+    })
+
+    jQuery(".radio-wrap input[type='radio']").change(function(){
+        var value = jQuery(this).val();
+
+        jQuery(this).closest(".radio-wrap").find(".radio-value").val(value);
+    })
+}
+
+function frmShowPass(){
+    jQuery(document).on("click", ".NK-show-password", function(){
+        var thisEl = jQuery(this),
+            id = thisEl.attr("toggle");
+
+        thisEl.toggleClass("active");
+        thisEl.parents(".NK-form-group").toggleClass("password-showing");
+        jQuery(id).prop("type", thisEl.hasClass("active") ? "text" : "password");
+    })
+}
+
+function showOrderDetails(){
+    jQuery(document).delegate(".NK-orders-list.woo-orders .order .order-actions > a", "click", function(e){
+        e.preventDefault();
+        var thisBtn = jQuery(this),
+            order_id = thisBtn.attr("data-id");
+
+        if(thisBtn.hasClass("loading")){
+            return;
+        };
+
+        thisBtn.addClass("loading");
+
+        jQuery.ajax({
+            url: `${login_ajax.ajax_url}?action=NK_load_order_details`,
+            method: "POST",
+            data:{
+                "order_id": order_id,
+            },
+            beforeSend:function(){
+                jQuery(".NK-orders-list .woocommerce-order-details").remove();
+                jQuery(".NK-orders-list .woocommerce-customer-details").remove();
+            }
+        }).done(function(res){
+            jQuery(".NK-orders-list").append(res);
+        }).fail(function(error){
+            console.log(error);
+        }).always(function(){
+            thisBtn.removeClass("loading");
+        })
+    })
+}
