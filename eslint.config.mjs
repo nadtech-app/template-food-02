@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "public/**", // mirrored vendor JS from the cloned site
   ]),
 ]);
 
