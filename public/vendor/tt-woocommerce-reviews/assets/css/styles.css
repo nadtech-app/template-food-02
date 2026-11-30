@@ -1,0 +1,578 @@
+:root{
+    --tt-reviews-main-cl: 253, 179, 7;
+}
+#tt-reviews .tt-reviews-title{
+    font-size: 36px;
+    margin-bottom: 24px;
+    font-weight: 700;
+    color: #333;
+}
+#tt-reviews .tt-reviews-statistics{
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+#tt-reviews .tt-reviews-statistics .reviews-stars{
+    width: 30%;
+    flex-grow: 1;
+}
+#tt-reviews .tt-reviews-statistics .reviews-stars .total-stars{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+#tt-reviews .tt-reviews-statistics .reviews-stars .total-stars .average-rating{
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 1.2;
+    color: #000;
+}
+#tt-reviews .tt-reviews-statistics .reviews-stars .total-stars .rating-count{
+    font-size: 18px;
+    font-weight: 400;
+}
+#tt-reviews .tt-reviews-statistics .reviews-stars .total-stars .stars{
+    width: 120px;
+    height: 24px;
+    -webkit-mask-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIxIiBoZWlnaHQ9IjIzIiB2aWV3Qm94PSIwIDAgMTIxIDIzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMTEuMDQzMyAxLjAyNDUzQzExLjIxOTUgMC42MjkyODYgMTEuNzgwNSAwLjYyOTI4NSAxMS45NTY3IDEuMDI0NTNMMTQuNTU5NiA2Ljg2Mzg2QzE0LjYzMjIgNy4wMjY4OCAxNC43ODYzIDcuMTM4OCAxNC45NjM4IDcuMTU3NTNMMjEuMzIxNiA3LjgyODU3QzIxLjc1MiA3Ljg3Mzk5IDIxLjkyNTMgOC40MDc1NCAyMS42MDM5IDguNjk3MjNMMTYuODU0NyAxMi45NzcyQzE2LjcyMjEgMTMuMDk2NyAxNi42NjMzIDEzLjI3NzggMTYuNzAwMyAxMy40NTIzTDE4LjAyNjggMTkuNzA2NEMxOC4xMTY2IDIwLjEyOTcgMTcuNjYyNyAyMC40NTk1IDE3LjI4NzkgMjAuMjQzM0wxMS43NDk4IDE3LjA0OTFDMTEuNTk1MiAxNi45NTk5IDExLjQwNDggMTYuOTU5OSAxMS4yNTAyIDE3LjA0OTFMNS43MTIxNCAyMC4yNDMzQzUuMzM3MjkgMjAuNDU5NSA0Ljg4MzQyIDIwLjEyOTcgNC45NzMyMSAxOS43MDY0TDYuMjk5NyAxMy40NTIzQzYuMzM2NzQgMTMuMjc3OCA2LjI3Nzg5IDEzLjA5NjcgNi4xNDUzMSAxMi45NzcyTDEuMzk2MTEgOC42OTcyM0MxLjA3NDY2IDguNDA3NTQgMS4yNDgwMiA3Ljg3Mzk5IDEuNjc4MzYgNy44Mjg1N0w4LjAzNjIzIDcuMTU3NTNDOC4yMTM3MiA3LjEzODggOC4zNjc3NyA3LjAyNjg4IDguNDQwNDMgNi44NjM4NkwxMS4wNDMzIDEuMDI0NTNaIiBmaWxsPSIjRkRCMzA3Ii8+CjxwYXRoIGQ9Ik0zNS4yMDI3IDEuMTM0MDJDMzUuMzcyIDAuNzE5MzA4IDM1Ljk1OTIgMC43MTkzMDkgMzYuMTI4NSAxLjEzNDAyTDM4LjUzNDkgNy4wMjg5N0MzOC42MDYxIDcuMjAzNDEgMzguNzY5MyA3LjMyMyAzOC45NTcxIDcuMzM4MzRMNDUuMjE5NyA3Ljg0OTlDNDUuNjYwNCA3Ljg4NTkgNDUuODQwOSA4LjQzNDE5IDQ1LjUwNzcgOC43MjQ5NEw0MC43MjI2IDEyLjkwMTRDNDAuNTgzMiAxMy4wMjMxIDQwLjUyMjQgMTMuMjExOCA0MC41NjQ2IDEzLjM5Mkw0Mi4wMjQxIDE5LjYyNjNDNDIuMTI1NyAyMC4wNjAzIDQxLjY1MTUgMjAuNDAwMyA0MS4yNzMxIDIwLjE2NDhMMzUuOTI5OCAxNi44Mzk0QzM1Ljc2OCAxNi43Mzg4IDM1LjU2MzEgMTYuNzM4OCAzNS40MDE0IDE2LjgzOTRMMzAuMDU4MSAyMC4xNjQ4QzI5LjY3OTcgMjAuNDAwMyAyOS4yMDU1IDIwLjA2MDMgMjkuMzA3MSAxOS42MjYzTDMwLjc2NjYgMTMuMzkyQzMwLjgwODggMTMuMjExOCAzMC43NDggMTMuMDIzMSAzMC42MDg1IDEyLjkwMTRMMjUuODIzNCA4LjcyNDk0QzI1LjQ5MDMgOC40MzQxOSAyNS42NzA4IDcuODg1OSAyNi4xMTE1IDcuODQ5OUwzMi4zNzQxIDcuMzM4MzRDMzIuNTYxOSA3LjMyMyAzMi43MjUxIDcuMjAzNDEgMzIuNzk2MyA3LjAyODk3TDM1LjIwMjcgMS4xMzQwMloiIGZpbGw9IiNGREIzMDciLz4KPHBhdGggZD0iTTU5LjU4MDMgMS4xODAyOEM1OS43NDY3IDAuNzU4MDYgNjAuMzQ0MiAwLjc1ODA2IDYwLjUxMDYgMS4xODAyOEw2Mi44NDg3IDcuMTEyNjZDNjIuOTE5NCA3LjI5MjA4IDYzLjA4NzEgNy40MTQ4NCA2My4yNzk0IDcuNDI4MTNMNjkuNTU2MiA3Ljg2MTc3QzcwLjAwMzMgNy44OTI2NiA3MC4xODcxIDguNDUwODEgNjkuODQ1OSA4Ljc0MTMxTDY1LjAwNCAxMi44NjMyQzY0Ljg1OTcgMTIuOTg2IDY0Ljc5NzIgMTMuMTc5OCA2NC44NDI3IDEzLjM2MzhMNjYuMzc5NCAxOS41ODc3QzY2LjQ4NzcgMjAuMDI2MyA2Ni4wMDUgMjAuMzcyMiA2NS42MjQ1IDIwLjEyODhMNjAuMzE0OSAxNi43MzIzQzYwLjE1MDYgMTYuNjI3MyA1OS45NDAzIDE2LjYyNzMgNTkuNzc2IDE2LjczMjNMNTQuNDY2NCAyMC4xMjg4QzU0LjA4NTkgMjAuMzcyMiA1My42MDMzIDIwLjAyNjMgNTMuNzExNiAxOS41ODc3TDU1LjI0ODMgMTMuMzYzOEM1NS4yOTM3IDEzLjE3OTggNTUuMjMxMiAxMi45ODYgNTUuMDg3IDEyLjg2MzJMNTAuMjQ1MSA4Ljc0MTMxQzQ5LjkwMzggOC40NTA4MSA1MC4wODc2IDcuODkyNjYgNTAuNTM0NyA3Ljg2MTc3TDU2LjgxMTUgNy40MjgxM0M1Ny4wMDM5IDcuNDE0ODQgNTcuMTcxNSA3LjI5MjA4IDU3LjI0MjIgNy4xMTI2Nkw1OS41ODAzIDEuMTgwMjhaIiBmaWxsPSIjRkRCMzA3Ii8+CjxwYXRoIGQ9Ik04My45NjE1IDEuMTM0MDJDODQuMTMwNyAwLjcxOTMwOCA4NC43MTggMC43MTkzMDkgODQuODg3MyAxLjEzNDAyTDg3LjI5MzcgNy4wMjg5N0M4Ny4zNjQ5IDcuMjAzNDEgODcuNTI4MSA3LjMyMyA4Ny43MTU5IDcuMzM4MzRMOTMuOTc4NSA3Ljg0OTlDOTQuNDE5MiA3Ljg4NTkgOTQuNTk5NyA4LjQzNDE5IDk0LjI2NjUgOC43MjQ5NEw4OS40ODE0IDEyLjkwMTRDODkuMzQyIDEzLjAyMzEgODkuMjgxMiAxMy4yMTE4IDg5LjMyMzQgMTMuMzkyTDkwLjc4MjkgMTkuNjI2M0M5MC44ODQ1IDIwLjA2MDMgOTAuNDEwMyAyMC40MDAzIDkwLjAzMTkgMjAuMTY0OEw4NC42ODg2IDE2LjgzOTRDODQuNTI2OCAxNi43Mzg4IDg0LjMyMTkgMTYuNzM4OCA4NC4xNjAyIDE2LjgzOTRMNzguODE2OSAyMC4xNjQ4Qzc4LjQzODUgMjAuNDAwMyA3Ny45NjQzIDIwLjA2MDMgNzguMDY1OSAxOS42MjYzTDc5LjUyNTQgMTMuMzkyQzc5LjU2NzYgMTMuMjExOCA3OS41MDY4IDEzLjAyMzEgNzkuMzY3MyAxMi45MDE0TDc0LjU4MjIgOC43MjQ5NEM3NC4yNDkxIDguNDM0MTkgNzQuNDI5NiA3Ljg4NTkgNzQuODcwMyA3Ljg0OTlMODEuMTMyOSA3LjMzODM0QzgxLjMyMDcgNy4zMjMgODEuNDgzOSA3LjIwMzQxIDgxLjU1NTEgNy4wMjg5N0w4My45NjE1IDEuMTM0MDJaIiBmaWxsPSIjRkRCMzA3Ii8+CjxwYXRoIGQ9Ik0xMDguNzU4IDEuMTMyNEMxMDguOTI4IDAuNzE3OTU3IDEwOS41MTUgMC43MTc5NTYgMTA5LjY4NCAxLjEzMjRMMTEyLjEzIDcuMTE3NEMxMTIuMjAzIDcuMjk0MjMgMTEyLjM2OSA3LjQxNDQzIDExMi41NiA3LjQyNzEyTDExOS4wOTMgNy44NjIzNUMxMTkuNTQ1IDcuODkyNDYgMTE5LjcyNyA4LjQ2MDIyIDExOS4zNzcgOC43NDc3TDExNC4zNjUgMTIuODYxNkMxMTQuMjE1IDEyLjk4NDggMTE0LjE1IDEzLjE4MzkgMTE0LjE5OCAxMy4zNzIxTDExNS43OTQgMTkuNjAzOUMxMTUuOTA2IDIwLjAzOTcgMTE1LjQzIDIwLjM4OTcgMTE1LjA0NyAyMC4xNTM1TDEwOS40ODQgMTYuNzIxOUMxMDkuMzIzIDE2LjYyMjcgMTA5LjEyIDE2LjYyMjcgMTA4Ljk1OSAxNi43MjE5TDEwMy4zOTYgMjAuMTUzNUMxMDMuMDEzIDIwLjM4OTcgMTAyLjUzNyAyMC4wMzk3IDEwMi42NDkgMTkuNjAzOUwxMDQuMjQ0IDEzLjM3MjFDMTA0LjI5MyAxMy4xODM5IDEwNC4yMjcgMTIuOTg0OCAxMDQuMDc3IDEyLjg2MTZMOTkuMDY1NyA4Ljc0NzdDOTguNzE1NSA4LjQ2MDIyIDk4Ljg5NzYgNy44OTI0NiA5OS4zNDk3IDcuODYyMzVMMTA1Ljg4MyA3LjQyNzEyQzEwNi4wNzMgNy40MTQ0MyAxMDYuMjQgNy4yOTQyMyAxMDYuMzEyIDcuMTE3NEwxMDguNzU4IDEuMTMyNFoiIGZpbGw9IiNGREIzMDciLz4KPC9zdmc+Cg==");
+    -webkit-mask-size: 120px 24px;
+    background-color: #E9E9E9;
+    position: relative;
+}
+#tt-reviews .tt-reviews-statistics .reviews-stars .total-stars .stars:before{
+    left: 0;
+    top: 0;
+    width: var(--stars-width);
+    height: 100%;
+    position: absolute;
+    content: '';
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIxIiBoZWlnaHQ9IjIzIiB2aWV3Qm94PSIwIDAgMTIxIDIzIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMTEuMDQzMyAxLjAyNDUzQzExLjIxOTUgMC42MjkyODYgMTEuNzgwNSAwLjYyOTI4NSAxMS45NTY3IDEuMDI0NTNMMTQuNTU5NiA2Ljg2Mzg2QzE0LjYzMjIgNy4wMjY4OCAxNC43ODYzIDcuMTM4OCAxNC45NjM4IDcuMTU3NTNMMjEuMzIxNiA3LjgyODU3QzIxLjc1MiA3Ljg3Mzk5IDIxLjkyNTMgOC40MDc1NCAyMS42MDM5IDguNjk3MjNMMTYuODU0NyAxMi45NzcyQzE2LjcyMjEgMTMuMDk2NyAxNi42NjMzIDEzLjI3NzggMTYuNzAwMyAxMy40NTIzTDE4LjAyNjggMTkuNzA2NEMxOC4xMTY2IDIwLjEyOTcgMTcuNjYyNyAyMC40NTk1IDE3LjI4NzkgMjAuMjQzM0wxMS43NDk4IDE3LjA0OTFDMTEuNTk1MiAxNi45NTk5IDExLjQwNDggMTYuOTU5OSAxMS4yNTAyIDE3LjA0OTFMNS43MTIxNCAyMC4yNDMzQzUuMzM3MjkgMjAuNDU5NSA0Ljg4MzQyIDIwLjEyOTcgNC45NzMyMSAxOS43MDY0TDYuMjk5NyAxMy40NTIzQzYuMzM2NzQgMTMuMjc3OCA2LjI3Nzg5IDEzLjA5NjcgNi4xNDUzMSAxMi45NzcyTDEuMzk2MTEgOC42OTcyM0MxLjA3NDY2IDguNDA3NTQgMS4yNDgwMiA3Ljg3Mzk5IDEuNjc4MzYgNy44Mjg1N0w4LjAzNjIzIDcuMTU3NTNDOC4yMTM3MiA3LjEzODggOC4zNjc3NyA3LjAyNjg4IDguNDQwNDMgNi44NjM4NkwxMS4wNDMzIDEuMDI0NTNaIiBmaWxsPSIjRkRCMzA3Ii8+CjxwYXRoIGQ9Ik0zNS4yMDI3IDEuMTM0MDJDMzUuMzcyIDAuNzE5MzA4IDM1Ljk1OTIgMC43MTkzMDkgMzYuMTI4NSAxLjEzNDAyTDM4LjUzNDkgNy4wMjg5N0MzOC42MDYxIDcuMjAzNDEgMzguNzY5MyA3LjMyMyAzOC45NTcxIDcuMzM4MzRMNDUuMjE5NyA3Ljg0OTlDNDUuNjYwNCA3Ljg4NTkgNDUuODQwOSA4LjQzNDE5IDQ1LjUwNzcgOC43MjQ5NEw0MC43MjI2IDEyLjkwMTRDNDAuNTgzMiAxMy4wMjMxIDQwLjUyMjQgMTMuMjExOCA0MC41NjQ2IDEzLjM5Mkw0Mi4wMjQxIDE5LjYyNjNDNDIuMTI1NyAyMC4wNjAzIDQxLjY1MTUgMjAuNDAwMyA0MS4yNzMxIDIwLjE2NDhMMzUuOTI5OCAxNi44Mzk0QzM1Ljc2OCAxNi43Mzg4IDM1LjU2MzEgMTYuNzM4OCAzNS40MDE0IDE2LjgzOTRMMzAuMDU4MSAyMC4xNjQ4QzI5LjY3OTcgMjAuNDAwMyAyOS4yMDU1IDIwLjA2MDMgMjkuMzA3MSAxOS42MjYzTDMwLjc2NjYgMTMuMzkyQzMwLjgwODggMTMuMjExOCAzMC43NDggMTMuMDIzMSAzMC42MDg1IDEyLjkwMTRMMjUuODIzNCA4LjcyNDk0QzI1LjQ5MDMgOC40MzQxOSAyNS42NzA4IDcuODg1OSAyNi4xMTE1IDcuODQ5OUwzMi4zNzQxIDcuMzM4MzRDMzIuNTYxOSA3LjMyMyAzMi43MjUxIDcuMjAzNDEgMzIuNzk2MyA3LjAyODk3TDM1LjIwMjcgMS4xMzQwMloiIGZpbGw9IiNGREIzMDciLz4KPHBhdGggZD0iTTU5LjU4MDMgMS4xODAyOEM1OS43NDY3IDAuNzU4MDYgNjAuMzQ0MiAwLjc1ODA2IDYwLjUxMDYgMS4xODAyOEw2Mi44NDg3IDcuMTEyNjZDNjIuOTE5NCA3LjI5MjA4IDYzLjA4NzEgNy40MTQ4NCA2My4yNzk0IDcuNDI4MTNMNjkuNTU2MiA3Ljg2MTc3QzcwLjAwMzMgNy44OTI2NiA3MC4xODcxIDguNDUwODEgNjkuODQ1OSA4Ljc0MTMxTDY1LjAwNCAxMi44NjMyQzY0Ljg1OTcgMTIuOTg2IDY0Ljc5NzIgMTMuMTc5OCA2NC44NDI3IDEzLjM2MzhMNjYuMzc5NCAxOS41ODc3QzY2LjQ4NzcgMjAuMDI2MyA2Ni4wMDUgMjAuMzcyMiA2NS42MjQ1IDIwLjEyODhMNjAuMzE0OSAxNi43MzIzQzYwLjE1MDYgMTYuNjI3MyA1OS45NDAzIDE2LjYyNzMgNTkuNzc2IDE2LjczMjNMNTQuNDY2NCAyMC4xMjg4QzU0LjA4NTkgMjAuMzcyMiA1My42MDMzIDIwLjAyNjMgNTMuNzExNiAxOS41ODc3TDU1LjI0ODMgMTMuMzYzOEM1NS4yOTM3IDEzLjE3OTggNTUuMjMxMiAxMi45ODYgNTUuMDg3IDEyLjg2MzJMNTAuMjQ1MSA4Ljc0MTMxQzQ5LjkwMzggOC40NTA4MSA1MC4wODc2IDcuODkyNjYgNTAuNTM0NyA3Ljg2MTc3TDU2LjgxMTUgNy40MjgxM0M1Ny4wMDM5IDcuNDE0ODQgNTcuMTcxNSA3LjI5MjA4IDU3LjI0MjIgNy4xMTI2Nkw1OS41ODAzIDEuMTgwMjhaIiBmaWxsPSIjRkRCMzA3Ii8+CjxwYXRoIGQ9Ik04My45NjE1IDEuMTM0MDJDODQuMTMwNyAwLjcxOTMwOCA4NC43MTggMC43MTkzMDkgODQuODg3MyAxLjEzNDAyTDg3LjI5MzcgNy4wMjg5N0M4Ny4zNjQ5IDcuMjAzNDEgODcuNTI4MSA3LjMyMyA4Ny43MTU5IDcuMzM4MzRMOTMuOTc4NSA3Ljg0OTlDOTQuNDE5MiA3Ljg4NTkgOTQuNTk5NyA4LjQzNDE5IDk0LjI2NjUgOC43MjQ5NEw4OS40ODE0IDEyLjkwMTRDODkuMzQyIDEzLjAyMzEgODkuMjgxMiAxMy4yMTE4IDg5LjMyMzQgMTMuMzkyTDkwLjc4MjkgMTkuNjI2M0M5MC44ODQ1IDIwLjA2MDMgOTAuNDEwMyAyMC40MDAzIDkwLjAzMTkgMjAuMTY0OEw4NC42ODg2IDE2LjgzOTRDODQuNTI2OCAxNi43Mzg4IDg0LjMyMTkgMTYuNzM4OCA4NC4xNjAyIDE2LjgzOTRMNzguODE2OSAyMC4xNjQ4Qzc4LjQzODUgMjAuNDAwMyA3Ny45NjQzIDIwLjA2MDMgNzguMDY1OSAxOS42MjYzTDc5LjUyNTQgMTMuMzkyQzc5LjU2NzYgMTMuMjExOCA3OS41MDY4IDEzLjAyMzEgNzkuMzY3MyAxMi45MDE0TDc0LjU4MjIgOC43MjQ5NEM3NC4yNDkxIDguNDM0MTkgNzQuNDI5NiA3Ljg4NTkgNzQuODcwMyA3Ljg0OTlMODEuMTMyOSA3LjMzODM0QzgxLjMyMDcgNy4zMjMgODEuNDgzOSA3LjIwMzQxIDgxLjU1NTEgNy4wMjg5N0w4My45NjE1IDEuMTM0MDJaIiBmaWxsPSIjRkRCMzA3Ii8+CjxwYXRoIGQ9Ik0xMDguNzU4IDEuMTMyNEMxMDguOTI4IDAuNzE3OTU3IDEwOS41MTUgMC43MTc5NTYgMTA5LjY4NCAxLjEzMjRMMTEyLjEzIDcuMTE3NEMxMTIuMjAzIDcuMjk0MjMgMTEyLjM2OSA3LjQxNDQzIDExMi41NiA3LjQyNzEyTDExOS4wOTMgNy44NjIzNUMxMTkuNTQ1IDcuODkyNDYgMTE5LjcyNyA4LjQ2MDIyIDExOS4zNzcgOC43NDc3TDExNC4zNjUgMTIuODYxNkMxMTQuMjE1IDEyLjk4NDggMTE0LjE1IDEzLjE4MzkgMTE0LjE5OCAxMy4zNzIxTDExNS43OTQgMTkuNjAzOUMxMTUuOTA2IDIwLjAzOTcgMTE1LjQzIDIwLjM4OTcgMTE1LjA0NyAyMC4xNTM1TDEwOS40ODQgMTYuNzIxOUMxMDkuMzIzIDE2LjYyMjcgMTA5LjEyIDE2LjYyMjcgMTA4Ljk1OSAxNi43MjE5TDEwMy4zOTYgMjAuMTUzNUMxMDMuMDEzIDIwLjM4OTcgMTAyLjUzNyAyMC4wMzk3IDEwMi42NDkgMTkuNjAzOUwxMDQuMjQ0IDEzLjM3MjFDMTA0LjI5MyAxMy4xODM5IDEwNC4yMjcgMTIuOTg0OCAxMDQuMDc3IDEyLjg2MTZMOTkuMDY1NyA4Ljc0NzdDOTguNzE1NSA4LjQ2MDIyIDk4Ljg5NzYgNy44OTI0NiA5OS4zNDk3IDcuODYyMzVMMTA1Ljg4MyA3LjQyNzEyQzEwNi4wNzMgNy40MTQ0MyAxMDYuMjQgNy4yOTQyMyAxMDYuMzEyIDcuMTE3NEwxMDguNzU4IDEuMTMyNFoiIGZpbGw9IiNGREIzMDciLz4KPC9zdmc+Cg==");
+    background-repeat: no-repeat;
+    background-size: 120px 24px;
+}
+#tt-reviews .tt-reviews-statistics .tt-rating-bar-wrap{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: 400;
+}
+#tt-reviews .tt-reviews-statistics .tt-rating-bar-wrap .tt-rating-bar-star{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 40px;
+}
+#tt-reviews .tt-reviews-statistics .tt-rating-bar-wrap .tt-rating-bar-value{
+    min-width: 70px;
+    color: #333;
+    text-align: right;
+}
+#tt-reviews .tt-reviews-statistics .tt-rating-bar-wrap .tt-rating-bar{
+    flex-grow: 1;
+    height: 12px;
+    background-color: #E9E9E9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+#tt-reviews .tt-reviews-statistics .tt-rating-bar-wrap .tt-rating-bar .tt-rating-bar-inner{
+    background-color: rgba(var(--tt-reviews-main-cl), 1);
+    display: block;
+    height: 100%;
+}
+#tt-reviews .tt-reviews-statistics .reviews-attachments{
+    width: 50%;
+    flex-grow: 1;
+    padding: 20px 40px 0;
+}
+#tt-reviews .tt-reviews-statistics .reviews-attachments .attachment-title{
+    color: #333;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+#tt-reviews .tt-reviews-statistics .reviews-attachments .attachment-files{
+    display: flex;
+    gap: 8px;
+}
+#tt-reviews .tt-reviews-statistics .reviews-attachments .attachment-files > .attachment-file{
+    overflow: hidden;
+    border-radius: 5px;
+    min-width: max-content;
+}
+#tt-reviews .tt-reviews-statistics .reviews-attachments .attachment-files > .attachment-file img{
+    object-fit: cover;
+    display: block;
+    width: 100px;
+    min-width: 100px;
+    height: 100px;
+}
+#tt-reviews .tt-reviews-statistics .reviews-button-wrap{
+    width: 20%;
+    align-self: center;
+    display: flex;
+    justify-content: flex-end;
+}
+#tt-reviews .tt-reviews-statistics .reviews-button-wrap .reviews-button{
+    border-radius: 3px;
+    padding: 8px 24px;
+    font-size: 16px;
+    line-height: 24px;
+    background-color: rgba(var(--tt-reviews-main-cl), 1);
+    color: #FFF;
+    font-weight: 700;
+    transition: all 0.4s;
+    cursor: pointer;
+}
+#tt-reviews .tt-reviews-statistics .reviews-button-wrap .reviews-button:hover{
+    box-shadow: inset 0 0 0 100px rgba(0,0,0,.2);
+}
+#tt-reviews .tt-reviews-filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+#tt-reviews .tt-reviews-filters .filter-item{
+    font-size: 15px;
+    line-height: 20px;
+    padding: 6px 24px;
+    min-width: 100px;
+    text-align: center;
+    color: #333;
+    border: 1px solid rgba(var(--tt-reviews-main-cl), 1);
+    background-color: rgba(var(--tt-reviews-main-cl), 0.1);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.4s;
+}
+#tt-reviews .tt-reviews-filters .filter-item.active,
+#tt-reviews .tt-reviews-filters .filter-item:hover{
+    background-color: rgba(var(--tt-reviews-main-cl), 1);
+    color: #FFF;
+}
+#tt-reviews .tt-empty-reviews{
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    color: #000;
+}
+#tt-reviews .tt-review-item{
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+#tt-reviews .tt-review-item+.tt-review-item{
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #dedede;
+}
+#tt-reviews .tt-review-item .review-item-avatar img{
+    width: 80px;
+    min-width: 80px;
+    height: 80px;
+}
+#tt-reviews .tt-review-item .review-item-content{
+    flex-grow: 1;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-author-wrap .star-rating{
+    margin: 0;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-author-wrap .star-rating:before,
+#tt-reviews .tt-review-item .review-item-content .review-item-author-wrap .star-rating span:before{
+    color: rgba(var(--tt-reviews-main-cl), 1);
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-author-wrap{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-text .description{
+    font-size: 16px;
+    font-weight: 400;
+    color: #333;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-text .description > *:last-child{
+    margin-bottom: 0 !important;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-attachment{
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-attachment:not(:has(.review-item-attached-file)){
+    display: none !important;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-attachment .review-item-attached-file{
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-attachment .review-item-attached-file video,
+#tt-reviews .tt-review-item .review-item-content .review-item-attachment .review-item-attached-file img{
+    height: 100%;
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+#tt-reviews .tt-review-item .review-item-content .review-item-attachment .review-item-attached-file .video-wrap{
+    height: 100%;
+    width: 100%;
+}
+#tt-reviews .tt-review-item .review-item-date{
+    font-size: 16px;
+    font-weight: 400;
+    color: #333;
+    margin-left: auto;
+    text-align: right;
+}
+#review_form_wrapper{
+    display: none;
+}
+#review_form_wrapper.fancybox-content{
+    width: 700px;
+    padding: 40px;
+}
+#review_form_wrapper.fancybox-content #reply-title{
+    font-weight: 700;
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 20px;
+}
+#review_form_wrapper #review_form .comment-form-pick-stars{
+    display: flex;
+    align-items: center;
+    margin-left: -4px;
+}
+#review_form_wrapper #review_form .comment-form-pick-stars > span{
+    display: flex;
+    cursor: pointer;
+    padding: 0 4px;
+}
+#review_form_wrapper #review_form .comment-form-pick-stars > span svg{
+    height: 28px;
+    width: auto;
+}
+#review_form_wrapper #review_form .comment-form-pick-stars > span svg path{
+    transition: all 0.1s;
+}
+#review_form_wrapper #review_form .comment-form-pick-stars:hover > span path,
+#review_form_wrapper #review_form .comment-form-pick-stars > span:hover path,
+#review_form_wrapper #review_form .comment-form-pick-stars > span.picked path{
+    fill: rgba(var(--tt-reviews-main-cl), 1);
+}
+#review_form_wrapper #review_form .comment-form-pick-stars > span:hover+span path,
+#review_form_wrapper #review_form .comment-form-pick-stars > span:hover+span+span path,
+#review_form_wrapper #review_form .comment-form-pick-stars > span:hover+span+span+span path,
+#review_form_wrapper #review_form .comment-form-pick-stars > span:hover+span+span+span+span path{
+    fill: #E9E9E9;
+}
+#review_form_wrapper #review_form .comment-form-cookies-consent,
+#review_form_wrapper #review_form .comment-notes{
+    display: none !important;
+}
+#review_form_wrapper #review_form #commentform{
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 !important;
+    justify-content: space-between;
+    gap: 16px 0;
+}
+#review_form_wrapper #review_form #commentform.is-submitting:before{
+    height: 70px;
+    width: 70px;
+    left: calc(50% - 35px);
+    top: calc(50% - 35px);
+    aspect-ratio: 1;
+    position: absolute;
+    content: '';
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    z-index: 50;
+    border: 5px solid #bebebe;
+    border-bottom-color: rgba(var(--tt-reviews-main-cl), 1);
+    display: inline-block;
+    box-sizing: border-box;
+    animation: submitting-rotation 0.6s linear infinite;
+}
+@keyframes submitting-rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+#review_form_wrapper #review_form #commentform.is-submitting > div{
+    filter: blur(10px);
+}
+#review_form_wrapper #review_form #commentform.is-submitting{
+    pointer-events: none !important;
+}
+#review_form_wrapper #review_form #commentform > div{
+    padding: 0 !important;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-rating{
+    order: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-rating label{
+    margin: 0 !important;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-author{
+    order: 3;
+    width: 49%;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-email{
+    order: 5;
+    width: 49%;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-comment{
+    order: 7;
+}
+#review_form_wrapper #review_form #commentform > div.form-submit{
+    order: 9;
+}
+
+#review_form_wrapper #review_form #commentform > div input,
+#review_form_wrapper #review_form #commentform > div textarea{
+    margin: 0 !important;
+    box-shadow: unset !important;
+    border-radius: 5px;
+    outline: none !important;
+    font-size: 16px;
+    font-weight: 400;
+    color: #333;
+}
+#review_form_wrapper #review_form #commentform > div input[type='submit']{
+    background-color: rgba(var(--tt-reviews-main-cl), 1);
+    color: #FFF;
+}
+#review_form_wrapper #review_form #commentform > div label span.required{
+    color: red;
+}
+#review_form_wrapper #review_form #commentform > div label{
+    font-size: 16px;
+    margin-bottom: 8px;
+    display: block;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment{
+    order: 2;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item{
+    width: calc(25% - 8px * 3 / 4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    border: 1px dashed #999;
+    position: relative;
+    border-radius: 5px;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item:hover{
+    border-color: #333;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .icon {
+    display: flex;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .icon svg{
+    height: 30px;
+    width: auto;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .text{
+    font-size: 16px;
+    color: #333;
+    margin-top: 8px;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item input{
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 9;
+    width: 100%;
+    height: 100%;
+    opacity: 0 !important;
+    cursor: pointer;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .remove-attached-media{
+    background-color: rgba(0, 0, 0, 0.6);
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 20;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .remove-attached-media:hover{
+    background-color: #000;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .remove-attached-media svg path{
+    stroke: #FFF;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .remove-attached-media svg{
+    width: 14px;
+    height: 14px;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item.attached-video{
+    order: 4;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item.attached-image,
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item.attached-video{
+    padding: 0;
+}
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item.attached-image > img,
+#review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item.attached-video > video{
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    aspect-ratio: 1;
+    height: auto;
+}
+.swal2-container{
+    z-index: 99995 !important;
+}
+@media only screen and (max-width: 1199px){
+    #tt-reviews .tt-reviews-statistics .reviews-attachments{
+        width: 40%;
+    }
+    #tt-reviews .tt-reviews-statistics .reviews-attachments .attachment-files > .attachment-file img{
+        width: 65px;
+        min-width: 65px;
+        height: 65px;
+    }
+}
+@media only screen and (max-width: 991px){
+    #tt-reviews .tt-reviews-statistics{
+        flex-wrap: wrap;
+    }
+    #tt-reviews .tt-reviews-statistics > div {
+        width: 100% !important;
+    }
+    #tt-reviews .tt-reviews-statistics .reviews-attachments{
+        padding: 30px 0;
+    }
+    #tt-reviews .tt-reviews-statistics .reviews-button-wrap{
+        justify-content: center;
+    }
+    #tt-reviews .tt-reviews-statistics .reviews-attachments .attachment-files > .attachment-file img{
+        width: 100px;
+        min-width: 100px;
+        height: 100px;
+    }
+    #tt-reviews .tt-review-item .review-item-date{
+        font-size: 13px;
+    }
+}
+@media only screen and (max-width: 767px){
+    #tt-reviews .tt-review-item{
+        gap: 12px;
+    }
+    #tt-reviews .tt-review-item .review-item-avatar img{
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+    }
+    #tt-reviews .tt-review-item .review-item-content .review-item-author-wrap{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 14px;
+    }
+    #tt-reviews .tt-review-item .review-item-date{
+        margin-left: 0;
+    }
+    #tt-reviews .tt-review-item .review-item-content .review-item-attachment,
+    #tt-reviews .tt-review-item .review-item-content .review-item-text{
+        width: calc(100% + 72px);
+        margin-left: -72px;
+    }
+    #tt-reviews .tt-review-item .review-item-content .review-item-text .description{
+        font-size: 15px;
+    }
+    #tt-reviews .tt-reviews-filters .filter-item{
+        min-width: 70px;
+        font-size: 13px;
+        padding: 6px 8px;
+    }
+    #tt-reviews .tt-reviews-statistics .reviews-attachments .attachment-files > .attachment-file img{
+        width: 60px;
+        min-width: 60px;
+        height: 60px;
+    }
+    #tt-reviews .tt-reviews-statistics .tt-rating-bar-wrap .tt-rating-bar{
+        height: 10px;
+    }
+    #review_form_wrapper.fancybox-content{
+        padding: 20px;
+    }
+    #review_form_wrapper #review_form #commentform > div.comment-form-rating{
+        flex-direction: column;
+        gap: 8px;
+    }
+    #review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments{
+        width: 100%;
+    }
+    #review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item{
+        width: calc(50% - 4px);
+        padding: 8px;
+    }
+    #review_form_wrapper.fancybox-content #reply-title{
+        font-size: 22px;
+    }
+    #review_form_wrapper #review_form #commentform > div{
+        width: 100% !important;
+    }
+    #review_form_wrapper #review_form #commentform{
+        gap: 10px 0
+    }
+    #review_form_wrapper #review_form #commentform > div input{
+        height: 36px;
+        line-height: 36px;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+    #review_form_wrapper #review_form #commentform > div label{
+        font-size: 14px;
+        margin-bottom: 4px;
+        width: 100%;
+    }
+    #review_form_wrapper #review_form #commentform > div textarea{
+        height: 80px;
+        min-height: 80px;
+    }
+    #review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .icon svg{
+        height: 24px;
+    }
+    #review_form_wrapper #review_form #commentform > div.comment-form-attachment .comment-attachments > .attachment-item .text{
+        margin-top: 4px;
+        font-size: 14px;
+    }
+    #review_form_wrapper #review_form .comment-form-pick-stars{
+        margin-right: auto;
+    }
+    #tt-reviews .tt-reviews-statistics .reviews-stars .total-stars .rating-count{
+        font-size: 15px;
+    }
+}
